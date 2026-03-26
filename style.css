@@ -1,0 +1,83 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: blue;
+    background-image: linear-gradient(to right, pink 1px, transparent 1px),
+                      linear-gradient(to bottom, red 1px, transparent 1px);
+    background-size: 50px 50px; /* Grid cell size */
+    background-position: -1px -1px;
+    height: 100vh;
+    position: relative;
+    overflow: hidden; /* Prevent boxes from going outside the viewport */
+}
+
+#chat-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+#chat-box {
+    position: relative;
+    width: 80%;
+    height: 300px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+.message {
+    margin: 5px 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.person1 {
+    background-color: #d1e7dd;
+    align-self: flex-start;
+}
+
+.person2 {
+    background-color: #f8d7da;
+    align-self: flex-end;
+}
+
+#message-input {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#submit-button {
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    text-align: center;
+}
+
+#submit-button:hover {
+    background-color: #0056b3;
+}
+
+.box {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ccc;
+}
