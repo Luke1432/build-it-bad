@@ -10,6 +10,7 @@ let dy = gridSize; // Vertical movement step
 submitButton.style.left = buttonPosition.left + 'px';
 submitButton.style.top = buttonPosition.top + 'px';
 
+
 function addMessage(message, sender) {
     const messageElement = document.createElement('div');
     messageElement.textContent = `${sender}: ${message}`;
@@ -38,6 +39,8 @@ function moveButtonRandomly() {
 
 let speed = 0.03; // Speed of the glide
 
+let collisionCount = 0; // Counter for edge collisions
+
 function glideButtonSmoothly() {
     const chatBoxRect = chatBox.getBoundingClientRect(); // Get the dimensions of the chat box
     const buttonWidth = submitButton.offsetWidth;
@@ -51,16 +54,31 @@ function glideButtonSmoothly() {
     if (buttonPosition.left <= 0 || buttonPosition.left + buttonWidth >= chatBoxRect.width) {
         dx = -dx; // Reverse horizontal direction
         buttonPosition.left = Math.max(0, Math.min(buttonPosition.left, chatBoxRect.width - buttonWidth));
+        collisionCount++; // Increment collision counter
     }
 
     if (buttonPosition.top <= 0 || buttonPosition.top + buttonHeight >= chatBoxRect.height) {
         dy = -dy; // Reverse vertical direction
         buttonPosition.top = Math.max(0, Math.min(buttonPosition.top, chatBoxRect.height - buttonHeight));
+        collisionCount++; // Increment collision counter
+    }
+
+    // Change the chat box background color every 5 collisions
+    if (collisionCount >= 5) {
+        changeChatBoxColor();
+        collisionCount = 0; // Reset the counter
     }
 
     // Apply the new position relative to the chat box
     submitButton.style.left = buttonPosition.left + 'px';
     submitButton.style.top = buttonPosition.top + 'px';
+}
+
+// Function to change the chat box background color
+function changeChatBoxColor() {
+    const colors = ['#FFDDC1', '#FFABAB', '#FFC3A0', '#D5AAFF', '#85E3FF', '#B9FBC0']; // Array of colors
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    chatBox.style.backgroundColor = randomColor; // Set a random color
 }
 
 // Start the smooth gliding motion using `requestAnimationFrame`

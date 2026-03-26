@@ -20,14 +20,29 @@ body {
 }
 
 #chat-box {
-    position: relative;
+    position: relative; /* Ensure the button is positioned relative to the chat box */
     width: 80%;
     height: 300px;
     border: 1px solid #ccc;
     background-color: #fff;
-    overflow-y: auto;
+    overflow: hidden; /* Prevent the button from going outside */
     margin-bottom: 10px;
     padding: 10px;
+}
+
+#submit-button {
+    position: absolute; /* Position relative to the chat box */
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .message {
@@ -54,24 +69,6 @@ body {
     border-radius: 5px;
 }
 
-#submit-button {
-    width: 50px;
-    height: 50px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 0;
-    cursor: pointer;
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 12px;
-    text-align: center;
-}
-
 #submit-button:hover {
     background-color: #0056b3;
 }
@@ -80,4 +77,6 @@ body {
     width: 50px;
     height: 50px;
     border: 1px solid #ccc;
+    opacity: 0.7; /* Make the GIFs slightly transparent */
+    pointer-events: none; /* Ensure the GIFs don't block interactions with other elements */
 }
